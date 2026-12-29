@@ -1,0 +1,154 @@
+{
+  "orders": 999900,
+  "identities": 125000,
+  "profiles": 125000,
+  "visits": 400000,
+  "order_events": 1086924,
+  "distinct_revisions": 1076924,
+  "latest_orders": 1000000,
+  "quarantined": 100,
+  "totals": {
+    "customers": 100000,
+    "orders": 999900,
+    "net_cents": 24302468803,
+    "refunded_cents": 971133958,
+    "visits": 400000
+  },
+  "summary": [
+    {
+      "market": "CA",
+      "segment": "FIRST_ORDER",
+      "customers": 1,
+      "orders": 1,
+      "net_cents": 16255,
+      "refunded_cents": 16255,
+      "visits": 4
+    },
+    {
+      "market": "CA",
+      "segment": "HIGH_VALUE",
+      "customers": 15289,
+      "orders": 195927,
+      "net_cents": 5040866136,
+      "refunded_cents": 180577136,
+      "visits": 61349
+    },
+    {
+      "market": "CA",
+      "segment": "LAPSED",
+      "customers": 2252,
+      "orders": 17706,
+      "net_cents": 433105522,
+      "refunded_cents": 17764456,
+      "visits": 8902
+    },
+    {
+      "market": "CA",
+      "segment": "NO_ORDER",
+      "customers": 1666,
+      "orders": 0,
+      "net_cents": 0,
+      "refunded_cents": 0,
+      "visits": 6698
+    },
+    {
+      "market": "CA",
+      "segment": "REPEAT",
+      "customers": 14125,
+      "orders": 119635,
+      "net_cents": 2634056967,
+      "refunded_cents": 126968692,
+      "visits": 56610
+    },
+    {
+      "market": "MX",
+      "segment": "FIRST_ORDER",
+      "customers": 2,
+      "orders": 2,
+      "net_cents": 45302,
+      "refunded_cents": 21532,
+      "visits": 4
+    },
+    {
+      "market": "MX",
+      "segment": "HIGH_VALUE",
+      "customers": 15290,
+      "orders": 195700,
+      "net_cents": 5032397989,
+      "refunded_cents": 177638301,
+      "visits": 61083
+    },
+    {
+      "market": "MX",
+      "segment": "LAPSED",
+      "customers": 2320,
+      "orders": 18190,
+      "net_cents": 443644134,
+      "refunded_cents": 16824524,
+      "visits": 9408
+    },
+    {
+      "market": "MX",
+      "segment": "NO_ORDER",
+      "customers": 1667,
+      "orders": 0,
+      "net_cents": 0,
+      "refunded_cents": 0,
+      "visits": 6739
+    },
+    {
+      "market": "MX",
+      "segment": "REPEAT",
+      "customers": 14054,
+      "orders": 118937,
+      "net_cents": 2613471330,
+      "refunded_cents": 125606667,
+      "visits": 55780
+    },
+    {
+      "market": "US",
+      "segment": "FIRST_ORDER",
+      "customers": 1,
+      "orders": 1,
+      "net_cents": 33994,
+      "refunded_cents": 0,
+      "visits": 4
+    },
+    {
+      "market": "US",
+      "segment": "HIGH_VALUE",
+      "customers": 15381,
+      "orders": 197003,
+      "net_cents": 5057164144,
+      "refunded_cents": 183001014,
+      "visits": 61689
+    },
+    {
+      "market": "US",
+      "segment": "LAPSED",
+      "customers": 2295,
+      "orders": 17855,
+      "net_cents": 436858932,
+      "refunded_cents": 17743703,
+      "visits": 9284
+    },
+    {
+      "market": "US",
+      "segment": "NO_ORDER",
+      "customers": 1668,
+      "orders": 0,
+      "net_cents": 0,
+      "refunded_cents": 0,
+      "visits": 6747
+    },
+    {
+      "market": "US",
+      "segment": "REPEAT",
+      "customers": 13989,
+      "orders": 118943,
+      "net_cents": 2610808098,
+      "refunded_cents": 124971678,
+      "visits": 55699
+    }
+  ]
+}

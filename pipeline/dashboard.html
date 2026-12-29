@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer 360 · Retail snapshot</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f5;color:#163240;font:15px/1.5 system-ui;margin:0}
+main{max-width:1050px;margin:auto;padding:42px 20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:36px;line-height:1.1;letter-spacing:-1px;margin:10px 0}h2{font-size:20px;margin:0}small{font:600 12px monospace;letter-spacing:1px;color:#096b68}
+p,footer{color:#536a76;margin:6px 0 20px}button{background:white;border:1px solid #d2dfdf;border-radius:7px;font:inherit;color:inherit;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#123947;color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:12px;margin:18px 0}
+article{background:#fff;border:1px solid #dce5e4;border-radius:12px;padding:20px;overflow:auto}strong{display:block;font-size:25px;letter-spacing:-.6px;margin-top:8px}
+table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;margin:16px 0}
+td,th{padding:14px 10px;border-top:1px solid #e6eded;font-variant-numeric:tabular-nums}th{font-weight:500;color:#526b77}td:first-child,th:first-child{text-align:left}i{display:block;background:#137d78;height:8px;border-radius:4px}
+footer{font-size:13px;margin-top:18px}.track{width:150px;background:#e2f0ed;border-radius:4px}#markets{display:flex;gap:4px}
+</style>
+<main>
+<header><div><small>RETAIL ANALYTICS / SYNTHETIC DATA</small><h1>Customer 360</h1><p>2025 year-end snapshot · USD</p></div>
+<nav id="markets" aria-label="Market"></nav></header>
+<section id="stats" aria-live="polite"></section>
+<article><div class="row"><h2>Customer segments</h2><label>Show share of <select id="measure"><option value="customers">Customers</option><option value="net_cents">Net sales</option></select></label></div>
+<table><thead><tr><th>Segment</th><th>Customers</th><th>Orders</th><th>Net sales</th><th>Share</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p id="insight"></p></article>
+<footer id="audit"></footer></main>
+<script>
+const data=__SUMMARY__;
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),money=n=>'$'+fmt(Math.round(n/100));
+let market='All';
+const names={HIGH_VALUE:'High value',REPEAT:'Repeat',FIRST_ORDER:'First order',NO_ORDER:'No order',LAPSED:'Lapsed'};
+for(const m of ['All','US','CA','MX']){
+ const b=document.createElement('button');b.textContent=m;b.onclick=()=>{market=m;draw()};el('markets').append(b)
+}
+function draw(){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===market));
+ const list=data.summary.filter(r=>market==='All'||r.market===market);
+ const sum=(k,group=list)=>group.reduce((n,r)=>n+r[k],0);
+ const measures=[['Customers',fmt(sum('customers'))],['Orders',fmt(sum('orders'))],['Net sales',money(sum('net_cents'))],['Visits',fmt(sum('visits'))]];
+ el('stats').innerHTML=measures.map(([k,v])=>'<article><small>'+k.toUpperCase()+'</small><strong>'+v+'</strong></article>').join('');
+ const k=el('measure').value;
+ const groups=Object.keys(names).map(s=>({name:names[s],rows:list.filter(r=>r.segment===s)})).sort((a,b)=>sum(k,b.rows)-sum(k,a.rows));
+ el('rows').replaceChildren();
+ for(const g of groups){
+  let row=el('rows').insertRow(),share=sum(k,g.rows)*100/Math.max(1,sum(k));
+  for(const v of [g.name,fmt(sum('customers',g.rows)),fmt(sum('orders',g.rows)),money(sum('net_cents',g.rows)),share.toFixed(1)+'%'])row.insertCell().textContent=v;
+  row.insertCell().innerHTML='<div class="track"><i style="width:'+share+'%"></i></div>'
+ }
+ const noOrder=sum('customers',list.filter(r=>r.segment==='NO_ORDER'));
+ el('insight').textContent=fmt(noOrder)+' customers had no accepted order. Refunds totaled '+money(sum('refunded_cents'))+'. Net sales already exclude these refunds.';
+}
+el('measure').onchange=draw;draw();
+el('audit').textContent='All markets · '+fmt(data.order_events)+' incoming events → '+fmt(data.latest_orders)+' distinct orders → '+fmt(data.orders)+' accepted · '+fmt(data.quarantined)+' quarantined. Amounts rounded to the nearest dollar.';
+</script></html>

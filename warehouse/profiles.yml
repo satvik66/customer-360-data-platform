@@ -1,0 +1,21 @@
+retail360:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('C360_WORK') }}/retail.duckdb"
+      schema: analytics
+      threads: 3
+      settings:
+        threads: 4
+        memory_limit: 2GB
+    redshift:
+      type: redshift
+      host: "{{ env_var('REDSHIFT_HOST', 'localhost') }}"
+      port: 5439
+      user: "{{ env_var('REDSHIFT_USER', 'unset') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_RS_PASSWORD', 'unset') }}"
+      dbname: "{{ env_var('REDSHIFT_DB','dev') }}"
+      schema: c360_analytics
+      sslmode: verify-full
+      threads: 3

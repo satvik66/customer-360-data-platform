@@ -1,0 +1,40 @@
+name: Customer 360
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CUSTOMERS: '2000'
+      ORDERS: '20000'
+      C360_WORK: ${{ github.workspace }}/work
+      C360_HOME: ${{ github.workspace }}
+      AIRFLOW_HOME: ${{ github.workspace }}/work/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'False'
+      DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: bash setup.sh
+      - run: .airflow/bin/airflow db migrate
+      - run: .airflow/bin/airflow dags test customer_360 2025-12-31
+      - run: .venv/bin/python tests/check.py
+      - run: .venv/bin/python tests/emr_contract.py
+      - run: .venv/bin/dbt compile --no-introspect --no-populate-cache --profiles-dir warehouse --project-dir warehouse --target redshift
+      - uses: actions/upload-artifact@v4
+        with:
+          name: customer-360-summary
+          path: |
+            work/summary.json
+            work/dashboard.html
+          retention-days: 7

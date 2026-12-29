@@ -1,0 +1,7 @@
+pyspark==4.0.1
+dbt-core==1.10.13
+dbt-duckdb==1.10.0
+dbt-redshift==1.9.5
+duckdb==1.4.1
+boto3>=1.35,<2
+redshift-connector>=2.1,<2.2

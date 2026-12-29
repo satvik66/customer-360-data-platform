@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: dim_customer
+    description: One version per customer and effective date. Null valid_to marks the latest version.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+  - name: fct_orders
+    description: One row per accepted order with the customer's tier at checkout.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: tier_at_purchase
+        data_tests: [not_null]
+  - name: customer_360
+    description: One record per resolved shopper including customers without purchases.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: market
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['US', 'CA', 'MX']
+      - name: segment
+        data_tests: [not_null]
+  - name: market_summary
+    description: USD cents and engagement by current market and lifecycle segment.
